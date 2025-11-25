@@ -38,7 +38,8 @@ export const redirectToOriginalUrl = async (req, res) => {
 // get URL statistics
 export const getUrlStats = async (req, res) => {
     try {
-        const { shortUrl } = req.params;
+        const shortUrl = req.params.shortUrl;
+        // console.log("Fetching stats for shortUrl:", shortUrl);
         const urlEntry = await URL.findOne({ shortUrl });
         if (!urlEntry) {
             return res.status(404).json({ message: "URL not found" });
@@ -52,4 +53,13 @@ export const getUrlStats = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }   
+}
+
+export const getAllUrls = async (req, res) => {
+    try {
+        const urls = await URL.find({});    
+        return res.status(200).json({ urls });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 }
